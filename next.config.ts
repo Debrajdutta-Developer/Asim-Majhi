@@ -17,12 +17,9 @@ const nextConfig: NextConfig = {
     ],
   },
   // removing this will lead to preview issues within ideavo iframe.
-  allowedDevOrigins: ['**.app', '**.dev', '**.ai'],
+  allowedDevOrigins: ['*', '**.app', '**.dev', '**.ai'],
   typescript: {
     ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
   },
   turbopack: {
     rules: {
