@@ -16,8 +16,13 @@ export default async function AdminSignInPage({
   const session = await getAdminSession();
   const { redirectTo } = await searchParams;
 
+  const safeRedirect =
+    redirectTo && redirectTo.startsWith("/") && !redirectTo.startsWith("//")
+      ? redirectTo
+      : "/admin";
+
   if (session) {
-    redirect(redirectTo && redirectTo.startsWith("/") ? redirectTo : "/admin");
+    redirect(safeRedirect);
   }
 
   return (
@@ -35,7 +40,7 @@ export default async function AdminSignInPage({
           </div>
 
           <div className="mt-9 rounded-xl border border-border/70 bg-card p-7">
-            <SignInForm redirectTo={redirectTo ?? "/admin"} />
+            <SignInForm redirectTo={safeRedirect} />
           </div>
 
           <p className="mt-6 text-center text-xs text-muted-foreground">
